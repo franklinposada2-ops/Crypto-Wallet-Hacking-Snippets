@@ -3,261 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="WalletPulse gives crypto teams smarter wallet monitoring, portfolio protection, and AI-powered security insights."
-    />
-    <title>WalletPulse | Crypto Portfolio Intelligence</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="Monitor the SOL balance of your connected wallet." />
+    <title>WalletPulse | Your wallet, in focus</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23164b36%22/><path d=%22M20 43V21h8l8 12 8-12h8v22h-8V33l-8 11-8-11v10z%22 fill=%22%23d4ed8c%22/></svg>" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="page-shell">
-      <header class="topbar">
-        <div class="brand" aria-label="WalletPulse home">
-          <span class="brand-mark">W</span>
-          <span>WalletPulse</span>
-        </div>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="#product">Product</a>
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#reviews">Reviews</a>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="WalletPulse home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>wallet<span class="brand-light">pulse</span><small>YOUR DIGITAL ASSETS, SIMPLIFIED</small></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview <span class="nav-arrow">↗</span></a>
+          <a class="nav-link" href="#assets"><span class="nav-icon">◈</span> My assets</a>
+          <a class="nav-link" href="#history"><span class="nav-icon">◷</span> Balance history</a>
         </nav>
-        <a class="button button-ghost" href="#contact">Get started</a>
-      </header>
-
-      <main>
-        <section class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow">AI-powered wallet intelligence</p>
-            <h1>Make every wallet move feel safer and smarter.</h1>
-            <p class="lead">
-              WalletPulse helps crypto teams detect risk faster, monitor wallet activity in real time,
-              and turn complicated portfolio data into confident decisions.
-            </p>
-            <div class="cta-row">
-              <a class="button button-primary" href="#pricing">Book a demo</a>
-              <a class="button button-secondary" href="#product">See platform</a>
-            </div>
-            <div class="trust-line">
-              <span>Trusted by crypto operators, funds, and digital treasury teams.</span>
-            </div>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <div class="note-icon">✳</div>
+            <strong>Your keys stay yours.</strong>
+            <p>This dashboard only reads your public wallet balance.</p>
           </div>
-
-          <div class="hero-panel" aria-label="Dashboard preview panel">
-            <div class="dashboard-card">
-              <div class="panel-head">
-                <span class="dot green"></span>
-                <span>Portfolio overview</span>
-              </div>
-
-              <div class="balance-row">
-                <div>
-                  <small>Total balance</small>
-                  <strong>$2.84M</strong>
-                </div>
-                <span class="change positive">+12.4%</span>
-              </div>
-
-              <div class="chart-bars" aria-hidden="true">
-                <span style="height: 28%"></span>
-                <span style="height: 46%"></span>
-                <span style="height: 58%"></span>
-                <span style="height: 71%"></span>
-                <span style="height: 62%"></span>
-                <span style="height: 88%"></span>
-                <span style="height: 100%"></span>
-              </div>
-
-              <div class="mini-grid">
-                <div class="mini-box">
-                  <label>Wallet health</label>
-                  <strong>96%</strong>
-                </div>
-                <div class="mini-box">
-                  <label>Alerts</label>
-                  <strong>3</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="product" class="section stats-section">
-          <div class="stats-grid">
-            <div class="stat-box">
-              <strong>5.2x</strong>
-              <span>faster risk detection</span>
-            </div>
-            <div class="stat-box">
-              <strong>24/7</strong>
-              <span>smart wallet monitoring</span>
-            </div>
-            <div class="stat-box">
-              <strong>99.9%</strong>
-              <span>platform uptime</span>
-            </div>
-            <div class="stat-box">
-              <strong>32 min</strong>
-              <span>average response time</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="features" class="section">
-          <div class="section-heading">
-            <p class="eyebrow">Built for teams</p>
-            <h2>Everything your treasury and security team needs.</h2>
-          </div>
-
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-icon">◎</div>
-              <h3>Portfolio visibility</h3>
-              <p>Track balances, token movements, and wallet exposure across chains from one dashboard.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">⚡</div>
-              <h3>Live anomaly detection</h3>
-              <p>Flag risky transfers, suspicious patterns, and behavior changes before they become problems.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">🛡</div>
-              <h3>Wallet security rules</h3>
-              <p>Automate approvals, transaction limits, and recipient verification with policy-based controls.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">AI</div>
-              <h3>AI alerts and summaries</h3>
-              <p>Turn noisy blockchain activity into brief, actionable insights for the people managing risk.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">↗</div>
-              <h3>Fast reporting</h3>
-              <p>Generate stakeholder updates, treasury views, and forensic summaries with one click.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">◎</div>
-              <h3>Secure integrations</h3>
-              <p>Connect wallets, exchanges, and internal tools with enterprise-ready data controls.</p>
-            </article>
-          </div>
-        </section>
-
-        <section id="how-it-works" class="section accent-section">
-          <div class="section-heading">
-            <p class="eyebrow">Simple workflow</p>
-            <h2>Set up in minutes. Stay protected around the clock.</h2>
-          </div>
-
-          <div class="steps-grid">
-            <div class="step-card">
-              <span class="step-number">01</span>
-              <h3>Connect wallets</h3>
-              <p>Link your hot wallets, cold storage, and treasury accounts in one secure workspace.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-number">02</span>
-              <h3>Define policies</h3>
-              <p>Set spending limits, approval rules, and risk thresholds for every wallet and team.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-number">03</span>
-              <h3>Act with confidence</h3>
-              <p>Use real-time alerts, summaries, and approval flows to move faster without adding risk.</p>
-            </div>
-          </div>
-        </section>
-
-        <section id="pricing" class="section">
-          <div class="section-heading center-heading">
-            <p class="eyebrow">Pricing</p>
-            <h2>Simple plans for growing teams.</h2>
-          </div>
-
-          <div class="pricing-grid">
-            <article class="price-card">
-              <span class="plan">Starter</span>
-              <h3>$49<span>/mo</span></h3>
-              <ul>
-                <li>Up to 5 wallets</li>
-                <li>Basic monitoring</li>
-                <li>Email alerts</li>
-                <li>Weekly reports</li>
-              </ul>
-              <a class="button button-secondary" href="#contact">Choose Starter</a>
-            </article>
-
-            <article class="price-card featured">
-              <span class="plan">Growth</span>
-              <h3>$149<span>/mo</span></h3>
-              <ul>
-                <li>Unlimited wallets</li>
-                <li>Real-time threat detection</li>
-                <li>AI summaries</li>
-                <li>Priority support</li>
-              </ul>
-              <a class="button button-primary" href="#contact">Start free trial</a>
-            </article>
-
-            <article class="price-card">
-              <span class="plan">Enterprise</span>
-              <h3>Custom</h3>
-              <ul>
-                <li>Multi-team controls</li>
-                <li>Custom integrations</li>
-                <li>Advanced compliance workflows</li>
-                <li>Dedicated onboarding</li>
-              </ul>
-              <a class="button button-secondary" href="#contact">Talk to sales</a>
-            </article>
-          </div>
-        </section>
-
-        <section id="reviews" class="section">
-          <div class="section-heading center-heading">
-            <p class="eyebrow">Customer stories</p>
-            <h2>Teams rely on WalletPulse to move faster with less risk.</h2>
-          </div>
-
-          <div class="testimonial-grid">
-            <blockquote class="quote-card">
-              “WalletPulse gave us a single source of truth for wallet activity. We caught a risky transfer in minutes instead of hours.”
-              <footer>
-                <strong>Amelia R.</strong>
-                <span>Head of Treasury, Northstar Capital</span>
-              </footer>
-            </blockquote>
-            <blockquote class="quote-card">
-              “The security rules and AI summaries made policy enforcement simple across three teams. It feels built for the way modern crypto ops actually work.”
-              <footer>
-                <strong>Daniel T.</strong>
-                <span>Ops Lead, Harbor Exchange</span>
-              </footer>
-            </blockquote>
-          </div>
-        </section>
-      </main>
-
-      <footer id="contact" class="footer">
-        <div>
-          <div class="brand footer-brand">
-            <span class="brand-mark">W</span>
-            <span>WalletPulse</span>
-          </div>
-          <p>Smarter wallet monitoring for modern crypto teams.</p>
+          <div class="sidebar-footer"><span class="avatar">W</span><span>WalletPulse<small>Self-custody dashboard</small></span><span class="footer-dots">···</span></div>
         </div>
-        <a class="button button-primary" href="mailto:hello@walletpulse.io">hello@walletpulse.io</a>
-      </footer>
-    </div>
+      </aside>
 
+      <main class="main" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+          <div class="top-actions"><span class="network-pill"><span class="status-dot"></span> Solana mainnet</span><button class="connect-button" id="public-address-button" type="button">Check my address</button><button class="connect-button" id="connect-button" type="button">Connect wallet <span>↗</span></button></div>
+        </header>
+
+        <div class="content">
+          <div class="welcome-row">
+            <div><p class="eyebrow"><span class="spark">✳</span> YOUR WALLET, IN FOCUS</p><h1>A clearer view of your crypto<span>.</span></h1><p class="intro">Keep an eye on your assets and make your next move with confidence.</p></div>
+            <div class="date-block"><span>YOUR DASHBOARD</span><strong id="today"></strong></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="balance-card" aria-labelledby="balance-heading">
+              <div class="card-top"><div><p class="card-eyebrow">YOUR WALLET OVERVIEW</p><h2 id="balance-heading">Your balance, at a glance.</h2></div><div class="card-symbol">✳</div></div>
+              <div class="balance-content"><span class="balance-label">Wallet balance <span title="Native SOL balance on Solana mainnet.">ⓘ</span></span><div class="balance-value"><strong id="balance">—</strong><span>SOL</span></div><p id="balance-description">Connect your wallet to see your balance.</p></div>
+              <div class="networth-row"><span>Estimated value</span><strong id="networth">—</strong></div>
+              <div class="balance-footer"><div><span class="live-dot"></span><span id="scan-status">Waiting for wallet</span></div><button id="refresh-button" type="button" disabled>↻ &nbsp; Refresh</button></div>
+              <div class="card-orbit orbit-one"></div><div class="card-orbit orbit-two"></div><div class="card-orbit orbit-three"></div>
+            </section>
+
+            <section class="side-card" aria-labelledby="wallet-heading">
+              <div class="section-top"><div><p class="section-kicker">YOUR CONNECTION</p><h2 id="wallet-heading">Wallet details</h2></div><span class="outline-icon">↗</span></div>
+              <div class="wallet-illustration"><div class="wallet-shape"><span>✳</span></div><span class="illustration-spark spark-one">✦</span><span class="illustration-spark spark-two">✳</span></div>
+              <div class="wallet-details"><div><span>Status</span><strong id="connection-status">Not connected</strong></div><div><span>Wallet address</span><strong id="wallet-address">—</strong></div><div><span>Network</span><strong id="wallet-network">—</strong></div></div>
+              <p class="wallet-caption">Only connect a wallet you own or are authorized to use.</p>
+            </section>
+
+            <section class="assets-card" id="assets" aria-labelledby="assets-heading">
+              <div class="section-top"><div><p class="section-kicker">THE BIG PICTURE</p><h2 id="assets-heading">Your assets <span class="count">01</span></h2><p class="section-description">A little more clarity for your crypto.</p></div><span class="asset-network"><span class="status-dot"></span> Solana</span></div>
+              <div class="asset-table"><div class="table-head"><span>ASSET</span><span>NETWORK</span><span>BALANCE</span><span></span></div>
+                <div class="asset-row"><div class="asset-name"><span class="eth-icon">◎</span><span><strong>Solana</strong><small>SOL</small></span></div><span class="network-name">Solana mainnet</span><strong id="asset-balance">—</strong></div>
+              </div>
+              <p class="asset-note"><span>ⓘ</span> Showing native SOL only. Token balances are not scanned.</p>
+            </section>
+
+            <section class="transfer-card" aria-labelledby="trading-heading">
+              <div class="section-top"><div><p class="section-kicker">TRADING</p><h2 id="trading-heading">Trading not enabled</h2><p class="section-description">This dashboard currently monitors your balance only. It cannot place trades or withdraw funds.</p></div><span class="outline-icon">◈</span></div>
+              <p class="wallet-caption">Trading can result in losses. No strategy can guarantee profits.</p>
+            </section>
+
+            <section class="history-card" id="history" aria-labelledby="history-heading">
+              <div class="section-top"><div><p class="section-kicker">OVER TIME</p><h2 id="history-heading">Balance history</h2><p class="section-description">Recorded while this page is open, newest first.</p></div><span class="outline-icon">◷</span></div>
+              <p class="history-note" id="history-note">Connect a wallet to see its locally stored history.</p>
+              <div class="history-list" id="history-list"></div>
+            </section>
+          </div>
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+          <footer class="page-footer"><span>© WalletPulse. Made for a little more peace of mind.</span><span><span class="footer-green">●</span> Your keys never leave your wallet</span></footer>
+        </div>
+      </main>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
