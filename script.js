@@ -25,8 +25,8 @@ let history = [];
 let historyStorageError = false;
 const historyLimit = 100;
 let solUsdPrice = null;
+let solUsdPriceUpdatedAt = 0;
 let publicCheckInProgress = false;
-let publicAddressChecked = false;
 
 elements.today.textContent = new Intl.DateTimeFormat(undefined, {
   month: 'long', day: 'numeric', year: 'numeric'
@@ -106,7 +106,7 @@ function recordBalance() {
 async function refreshSolPrice() {
   for (const endpoint of priceEndpoints) {
     try {
-      const response = await fetch(endpoint);
+      const response = await fetch(endpoint, { signal: AbortSignal.timeout(8000) });
       if (!response.ok) continue;
       const data = await response.json();
       const price = endpoint.includes('coingecko')
@@ -114,12 +114,17 @@ async function refreshSolPrice() {
         : data.data && data.data.amount;
       if (Number.isFinite(Number(price)) && Number(price) > 0) {
         solUsdPrice = Number(price);
+        solUsdPriceUpdatedAt = Date.now();
         updateView();
         return;
       }
     } catch (error) {
       // Try the next public price endpoint.
     }
+  }
+  if (Date.now() - solUsdPriceUpdatedAt > 5 * 60 * 1000) {
+    solUsdPrice = null;
+    updateView();
   }
 }
 
@@ -129,6 +134,7 @@ async function fetchBalanceForAddress(address) {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
         body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getBalance', params: [address, { commitment: 'confirmed' }] })
       });
       if (!response.ok) continue;
@@ -145,36 +151,36 @@ async function fetchBalanceForAddress(address) {
 
 function updateView() {
   elements['connect-button'].textContent = account ? `${account.slice(0, 4)}...${account.slice(-4)}` : 'Connect wallet ↗';
-  elements['connection-status'].textContent = account ? 'Connected' : publicAddressChecked ? 'Public address' : 'Not connected';
+  elements['connection-status'].textContent = account ? 'Connected' : 'Public address';
   elements['wallet-address'].textContent = account
     ? `${account.slice(0, 4)}...${account.slice(-4)}`
-    : publicAddressChecked ? `${publicAddress.slice(0, 4)}...${publicAddress.slice(-4)}` : '—';
-  elements['wallet-address'].title = account || (publicAddressChecked ? publicAddress : '');
-  elements['wallet-network'].textContent = account ? 'Solana mainnet RPC' : publicAddressChecked ? 'Solana mainnet' : '—';
-  elements['refresh-button'].disabled = !account;
+    : `${publicAddress.slice(0, 4)}...${publicAddress.slice(-4)}`;
+  elements['wallet-address'].title = account || publicAddress;
+  elements['wallet-network'].textContent = account ? 'Solana mainnet RPC' : 'Solana mainnet';
+  elements['refresh-button'].disabled = false;
   elements.balance.textContent = balance === null ? '—' : formatSol(balance);
   elements['asset-balance'].textContent = balance === null ? '—' : `${formatSol(balance)} SOL`;
   elements.networth.textContent = balance === null || solUsdPrice === null
-    ? '—'
+    ? balance === null ? '—' : 'Price unavailable'
     : `$${(Number(balance) / 1e9 * solUsdPrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  elements['balance-description'].textContent = !account ? 'Connect your Solflare wallet to see your balance.' : balance === null ? 'Waiting for a balance update.' : 'Native SOL balance on Solana mainnet.';
-  if (!account) elements['scan-status'].textContent = 'Waiting for wallet';
+  elements['balance-description'].textContent = balance === null
+    ? 'Checking the specified public address. Connect Solflare to monitor your wallet instead.'
+    : 'Native SOL balance on Solana mainnet.';
 }
 
 async function refreshBalance() {
-  if (!account) return;
   const currentGeneration = generation;
   const currentRefresh = ++refreshId;
-  const currentAccount = account;
-  elements['scan-status'].textContent = 'Checking balance...';
+  const currentAccount = account || publicAddress;
+  elements['scan-status'].textContent = account ? 'Checking wallet balance...' : 'Checking public address...';
   try {
     const result = await fetchBalanceForAddress(currentAccount);
     if (currentGeneration !== generation || currentRefresh !== refreshId) return;
     if (!Number.isSafeInteger(result) || result < 0) throw new Error('Balance is outside the supported range.');
     balance = BigInt(result);
-    recordBalance();
+    if (account) recordBalance();
     updateView();
-    elements['scan-status'].textContent = `Updated ${new Date().toLocaleTimeString()} · refreshes every 20 sec`;
+    elements['scan-status'].textContent = `${account ? 'Wallet' : 'Address'} updated ${new Date().toLocaleTimeString()} · refreshes every 20 sec`;
   } catch (error) {
     if (currentGeneration !== generation || currentRefresh !== refreshId) return;
     balance = null;
@@ -186,7 +192,6 @@ async function refreshBalance() {
 
 function syncWallet(publicKey) {
   generation++;
-  publicAddressChecked = false;
   account = publicKey ? publicKey.toString() : null;
   balance = null;
   loadHistory();
@@ -225,23 +230,12 @@ elements['refresh-button'].addEventListener('click', () => {
 elements['public-address-button'].addEventListener('click', async () => {
   if (publicCheckInProgress) return;
   publicCheckInProgress = true;
-  publicAddressChecked = true;
   elements['public-address-button'].disabled = true;
   elements['scan-status'].textContent = 'Checking specified address...';
-  elements['wallet-address'].textContent = `${publicAddress.slice(0, 4)}...${publicAddress.slice(-4)}`;
-  elements['wallet-address'].title = publicAddress;
-  elements['connection-status'].textContent = 'Public address';
-  elements['wallet-network'].textContent = 'Solana mainnet';
+  message('');
   try {
     await refreshSolPrice();
-    const result = await fetchBalanceForAddress(publicAddress);
-    balance = BigInt(result);
-    updateView();
-    elements['scan-status'].textContent = `Address updated ${new Date().toLocaleTimeString()}`;
-    elements['balance-description'].textContent = solUsdPrice === null
-      ? 'Native SOL balance on Solana mainnet. USD price unavailable.'
-      : 'Native SOL balance on Solana mainnet.';
-    message('');
+    await refreshBalance();
   } catch (error) {
     elements['scan-status'].textContent = 'Address check failed';
     message(`Could not read the public address: ${error.message || 'Check network access.'}`, true);
@@ -252,6 +246,7 @@ elements['public-address-button'].addEventListener('click', async () => {
 });
 
 refreshSolPrice();
+refreshBalance();
 setInterval(refreshBalance, 20000);
 setInterval(refreshSolPrice, 60000);
 updateView();

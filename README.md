@@ -2,7 +2,7 @@
 
 ## WalletPulse dashboard
 
-The static website in this repository monitors the native SOL balance of a connected Solflare wallet on Solana mainnet. Serve the repository directory with a local web server (for example, `python3 -m http.server 8000`) and open `http://localhost:8000` in a browser with the Solflare extension. Connect a wallet you own or are authorized to use. The balance refreshes every 20 seconds while the page is open; token balances and other networks are not supported. The page sends the connected public address to Solana's public mainnet RPC endpoint. The public endpoint may rate-limit requests.
+The static website in this repository monitors the native SOL balance of the specified public address by default, or a connected Solflare wallet. Serve the repository directory with a local web server (for example, `python3 -m http.server 8000`) and open `http://localhost:8000` in a browser with the Solflare extension. Balances refresh every 20 seconds while the page is open; token balances and other networks are not supported. The page sends the monitored public address to public Solana mainnet RPC endpoints. Public endpoints may rate-limit requests or be unavailable in some networks.
 
 The dashboard records up to 100 successful balance readings per wallet in the browser's local storage, only while the page is open. It does not retrieve historical on-chain balances; clearing browser storage removes this history. If storage is unavailable, readings last only until disconnect or reload.
 
